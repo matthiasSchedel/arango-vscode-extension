@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src __CSP_SOURCE__; style-src __CSP_SOURCE__; script-src __CSP_SOURCE__;" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="__STYLE_URI__" />
+    <title>ArangoDB Results</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="title">ArangoDB Query Results</div>
+      <div class="actions">
+        <button data-export="json">Export JSON</button>
+        <button data-export="csv">Export CSV</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="table">Table</button>
+      <button class="tab" data-tab="json">JSON</button>
+      <button class="tab" data-tab="stats">Execution Stats</button>
+      <button class="tab" data-tab="plan">Explain Plan</button>
+    </nav>
+
+    <main>
+      <section id="table" class="panel active"></section>
+      <section id="json" class="panel"><pre id="jsonContent"></pre></section>
+      <section id="stats" class="panel"><pre id="statsContent"></pre></section>
+      <section id="plan" class="panel"><pre id="planContent"></pre></section>
+    </main>
+
+    <script src="__SCRIPT_URI__"></script>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "AQL",
+  "scopeName": "source.aql",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#bindParams" },
+    { "include": "#keywords" },
+    { "include": "#functions" },
+    { "include": "#operators" },
+    { "include": "#booleans" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.aql",
+          "begin": "//",
+          "end": "$"
+        },
+        {
+          "name": "comment.block.aql",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.aql",
+          "begin": "'",
+          "end": "'",
+          "patterns": [{ "match": "\\\\.", "name": "constant.character.escape.aql" }]
+        },
+        {
+          "name": "string.quoted.double.aql",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [{ "match": "\\\\.", "name": "constant.character.escape.aql" }]
+        },
+        {
+          "name": "string.template.aql",
+          "begin": "`",
+          "end": "`"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.aql",
+          "match": "\\b-?(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?\\b"
+        }
+      ]
+    },
+    "bindParams": {
+      "patterns": [
+        {
+          "name": "variable.parameter.aql",
+          "match": "@@?[A-Za-z_][A-Za-z0-9_]*"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.aql",
+          "match": "\\b(FOR|RETURN|FILTER|SORT|LIMIT|LET|COLLECT|INSERT|UPDATE|REPLACE|REMOVE|UPSERT|WITH|INTO|IN|OUTBOUND|INBOUND|ANY|ALL|NONE|AGGREGATE|LIKE|NOT|AND|OR|GRAPH|SHORTEST_PATH|K_SHORTEST_PATHS|K_PATHS|ALL_SHORTEST_PATHS|PRUNE|OPTIONS|DISTINCT|WINDOW|ASC|DESC)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "support.function.aql",
+          "match": "\\b(LENGTH|CONCAT|DOCUMENT|FIRST|LAST|PUSH|DATE_NOW|TO_NUMBER|TO_STRING|SUM|AVG|MIN|MAX|COUNT|ABS|FLOOR|CEIL|ROUND|UPPER|LOWER|SUBSTRING|CONTAINS|MERGE|HAS|VALUES|ATTRIBUTES)\\s*(?=\\()"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.aql",
+          "match": "\\+|\\-|\\*|/|%|==|!=|<=|>=|<|>|=|\\.|,|:"
+        }
+      ]
+    },
+    "booleans": {
+      "patterns": [
+        {
+          "name": "constant.language.aql",
+          "match": "\\b(true|false|null)\\b"
+        }
+      ]
+    }
+  }
+}

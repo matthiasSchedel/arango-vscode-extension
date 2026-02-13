@@ -1,0 +1,62 @@
+{
+  "for": {
+    "prefix": "for",
+    "body": [
+      "FOR doc IN ${1:collection}",
+      "\tRETURN doc"
+    ],
+    "description": "Basic FOR query"
+  },
+  "forf": {
+    "prefix": "forf",
+    "body": [
+      "FOR doc IN ${1:collection}",
+      "\tFILTER doc.${2:attribute} == ${3:value}",
+      "\tRETURN doc"
+    ],
+    "description": "FOR with FILTER"
+  },
+  "insert": {
+    "prefix": "insert",
+    "body": "INSERT ${1:document} INTO ${2:collection}"
+  },
+  "update": {
+    "prefix": "update",
+    "body": "UPDATE ${1:key} WITH ${2:document} IN ${3:collection}"
+  },
+  "replace": {
+    "prefix": "replace",
+    "body": "REPLACE ${1:key} WITH ${2:document} IN ${3:collection}"
+  },
+  "remove": {
+    "prefix": "remove",
+    "body": "REMOVE ${1:key} IN ${2:collection}"
+  },
+  "upsert": {
+    "prefix": "upsert",
+    "body": "UPSERT ${1:searchExpression} INSERT ${2:insertExpression} UPDATE ${3:updateExpression} IN ${4:collection}"
+  },
+  "graph": {
+    "prefix": "graph",
+    "body": [
+      "FOR v, e, p IN 1..${1:maxDepth} ${2|OUTBOUND,INBOUND,ANY|} ${3:startVertex} GRAPH '${4:graphName}'",
+      "\tRETURN v"
+    ]
+  },
+  "collect": {
+    "prefix": "collect",
+    "body": "COLLECT ${1:variable} = ${2:expression}"
+  },
+  "let": {
+    "prefix": "let",
+    "body": "LET ${1:variable} = ${2:expression}"
+  },
+  "agg": {
+    "prefix": "agg",
+    "body": [
+      "COLLECT ${1:group} = ${2:expression}",
+      "\tAGGREGATE ${3:aggVar} = ${4|COUNT,SUM,MIN,MAX,AVG|}(${5:expression})",
+      "\tRETURN { ${1}, ${3} }"
+    ]
+  }
+}
