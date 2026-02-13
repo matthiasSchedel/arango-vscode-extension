@@ -1,0 +1,9 @@
+services:
+  arangodb:
+    image: arangodb:3.11
+    container_name: arango-vscode-ext-test
+    ports:
+      - "18529:8529"
+    environment:
+      ARANGO_NO_AUTH: "1"
+    restart: unless-stopped

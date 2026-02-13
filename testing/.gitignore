@@ -1,0 +1,4 @@
+# Runtime artifacts from local test harness
+docker/.env
+vscode/*
+!vscode/.gitkeep

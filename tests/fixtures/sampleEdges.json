@@ -1,0 +1,3 @@
+[
+  { "_from": "users/1", "_to": "users/2", "relation": "friend" }
+]

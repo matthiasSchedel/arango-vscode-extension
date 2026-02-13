@@ -1,0 +1,4 @@
+[
+  { "name": "users", "type": "document", "isSystem": false },
+  { "name": "follows", "type": "edge", "isSystem": false }
+]
