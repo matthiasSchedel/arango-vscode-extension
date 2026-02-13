@@ -2,6 +2,12 @@
 
 ArangoDB extension for VS Code focused on AQL authoring and execution.
 
+[![CI](https://img.shields.io/github/actions/workflow/status/matthiasSchedel/arango-vscode-extension/ci.yml?branch=master&label=CI)](https://github.com/matthiasSchedel/arango-vscode-extension/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Issues](https://img.shields.io/github/issues/matthiasSchedel/arango-vscode-extension)](https://github.com/matthiasSchedel/arango-vscode-extension/issues)
+[![Pull Requests](https://img.shields.io/github/issues-pr/matthiasSchedel/arango-vscode-extension)](https://github.com/matthiasSchedel/arango-vscode-extension/pulls)
+[![Last Commit](https://img.shields.io/github/last-commit/matthiasSchedel/arango-vscode-extension)](https://github.com/matthiasSchedel/arango-vscode-extension/commits/master)
+
 ## Features
 
 - Connection manager with secure credential storage
@@ -37,3 +43,9 @@ npm run test:unit
 - `arangodb.validateOnType`
 - `arangodb.showSystemCollections`
 - `arangodb.resultPanelPosition`
+
+## Open Source
+
+- Contributing guide: `CONTRIBUTING.md`
+- Code of Conduct: `CODE_OF_CONDUCT.md`
+- Security policy: `SECURITY.md`
