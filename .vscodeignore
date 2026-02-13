@@ -1,0 +1,8 @@
+.vscode/**
+.github/**
+tests/**
+coverage/**
+*.map
+*.ts
+vitest.config.ts
+esbuild.config.mjs

@@ -1,0 +1,271 @@
+{
+  "name": "arangodb-vscode",
+  "displayName": "ArangoDB",
+  "description": "ArangoDB development tools for VS Code with AQL editing and query execution",
+  "version": "0.1.0",
+  "publisher": "arangodb-community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/example/arangodb-vscode"
+  },
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Databases"
+  ],
+  "activationEvents": [
+    "onLanguage:aql",
+    "onView:arangodb-connections",
+    "onCommand:arangodb.addConnection",
+    "onCommand:arangodb.runQuery"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "test": "npm run test:unit",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "vitest run tests/e2e",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts"
+  },
+  "dependencies": {
+    "@vscode/extension-telemetry": "^0.9.8",
+    "arangojs": "^9.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.7",
+    "@types/vscode": "^1.90.0",
+    "@typescript-eslint/eslint-plugin": "^8.12.2",
+    "@typescript-eslint/parser": "^8.12.2",
+    "@vscode/test-electron": "^2.4.1",
+    "esbuild": "^0.24.0",
+    "eslint": "^9.13.0",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.3"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "aql",
+        "extensions": [
+          ".aql"
+        ],
+        "aliases": [
+          "AQL",
+          "ArangoDB Query Language"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "aql",
+        "scopeName": "source.aql",
+        "path": "./syntaxes/aql.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "aql",
+        "path": "./snippets/aql.json"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "arangodb-explorer",
+          "title": "ArangoDB",
+          "icon": "media/arango-dark.svg"
+        }
+      ]
+    },
+    "views": {
+      "arangodb-explorer": [
+        {
+          "id": "arangodb-connections",
+          "name": "Connections"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "arangodb.addConnection",
+        "title": "ArangoDB: Add Connection"
+      },
+      {
+        "command": "arangodb.editConnection",
+        "title": "ArangoDB: Edit Connection"
+      },
+      {
+        "command": "arangodb.removeConnection",
+        "title": "ArangoDB: Remove Connection"
+      },
+      {
+        "command": "arangodb.testConnection",
+        "title": "ArangoDB: Test Connection"
+      },
+      {
+        "command": "arangodb.runQuery",
+        "title": "ArangoDB: Run Query"
+      },
+      {
+        "command": "arangodb.runSelectedQuery",
+        "title": "ArangoDB: Run Selected Query"
+      },
+      {
+        "command": "arangodb.explainQuery",
+        "title": "ArangoDB: Explain Query"
+      },
+      {
+        "command": "arangodb.queryHistory",
+        "title": "ArangoDB: Query History"
+      },
+      {
+        "command": "arangodb.quickSwitchConnection",
+        "title": "ArangoDB: Quick Switch Connection"
+      },
+      {
+        "command": "arangodb.refreshConnections",
+        "title": "ArangoDB: Refresh"
+      },
+      {
+        "command": "arangodb.queryCollection",
+        "title": "ArangoDB: Query This Collection"
+      },
+      {
+        "command": "arangodb.viewIndexes",
+        "title": "ArangoDB: View Indexes"
+      },
+      {
+        "command": "arangodb.collectionProperties",
+        "title": "ArangoDB: Collection Properties"
+      },
+      {
+        "command": "arangodb.insertDocument",
+        "title": "ArangoDB: Insert Document"
+      },
+      {
+        "command": "arangodb.truncateCollection",
+        "title": "ArangoDB: Truncate Collection"
+      },
+      {
+        "command": "arangodb.dropCollection",
+        "title": "ArangoDB: Drop Collection"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "arangodb.runQuery",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "editorLangId == aql"
+      },
+      {
+        "command": "arangodb.explainQuery",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorLangId == aql"
+      }
+    ],
+    "menus": {
+      "view/item/context": [
+        {
+          "command": "arangodb.editConnection",
+          "when": "view == arangodb-connections && viewItem == connection"
+        },
+        {
+          "command": "arangodb.removeConnection",
+          "when": "view == arangodb-connections && viewItem == connection"
+        },
+        {
+          "command": "arangodb.testConnection",
+          "when": "view == arangodb-connections && viewItem == connection"
+        },
+        {
+          "command": "arangodb.queryCollection",
+          "when": "view == arangodb-connections && viewItem == collection"
+        },
+        {
+          "command": "arangodb.viewIndexes",
+          "when": "view == arangodb-connections && viewItem == collection"
+        },
+        {
+          "command": "arangodb.collectionProperties",
+          "when": "view == arangodb-connections && viewItem == collection"
+        },
+        {
+          "command": "arangodb.insertDocument",
+          "when": "view == arangodb-connections && viewItem == collection"
+        },
+        {
+          "command": "arangodb.truncateCollection",
+          "when": "view == arangodb-connections && viewItem == collection"
+        },
+        {
+          "command": "arangodb.dropCollection",
+          "when": "view == arangodb-connections && viewItem == collection"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "arangodb.addConnection",
+          "when": "view == arangodb-connections",
+          "group": "navigation"
+        },
+        {
+          "command": "arangodb.refreshConnections",
+          "when": "view == arangodb-connections",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ArangoDB",
+      "properties": {
+        "arangodb.connections": {
+          "type": "array",
+          "default": [],
+          "description": "Legacy setting for connection import/export. Runtime connections are stored securely in extension global storage."
+        },
+        "arangodb.autoConnect": {
+          "type": "boolean",
+          "default": true
+        },
+        "arangodb.defaultDatabase": {
+          "type": "string",
+          "default": "_system"
+        },
+        "arangodb.queryTimeout": {
+          "type": "number",
+          "default": 30000
+        },
+        "arangodb.maxResults": {
+          "type": "number",
+          "default": 1000
+        },
+        "arangodb.validateOnType": {
+          "type": "boolean",
+          "default": true
+        },
+        "arangodb.showSystemCollections": {
+          "type": "boolean",
+          "default": false
+        },
+        "arangodb.resultPanelPosition": {
+          "type": "string",
+          "enum": [
+            "beside",
+            "below"
+          ],
+          "default": "beside"
+        }
+      }
+    }
+  }
+}
